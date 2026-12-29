@@ -38,6 +38,16 @@ const IMAGES = [
   // 로고 (투명)
   { source: "logo.png", out: "logo", width: 400, quality: 90 },
   { source: "logo-square.png", out: "logo-square", width: 240, quality: 90 },
+  // LMS 캡처: 상단 계정 영역과 오른쪽 편집 도구만 제외한다.
+  // 목차·본문·수행 방법·예시 화면을 원래 해상도와 무손실 WebP로 보존한다.
+  {
+    source: "lms-learning-test.png", out: "lms-learning-test", width: 3678,
+    extract: { left: 0, top: 164, width: 3678, height: 1834 }, lossless: true,
+  },
+  {
+    source: "lms-mission-requirements.png", out: "lms-mission-requirements", width: 3678,
+    extract: { left: 0, top: 164, width: 3678, height: 1834 }, lossless: true,
+  },
 ];
 
 const fmtKB = (bytes) => `${(bytes / 1024).toFixed(0)}KB`;
@@ -73,9 +83,11 @@ async function optimizeFromSources() {
 
     const b = await fileSize(srcPath);
     const outPath = join(OUT_DIR, `${img.out}.webp`);
-    await sharp(srcPath)
+    const pipeline = sharp(srcPath);
+    if (img.extract) pipeline.extract(img.extract);
+    await pipeline
       .resize({ width: img.width, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: img.quality })
+      .webp({ quality: img.quality, lossless: img.lossless })
       .toFile(outPath);
     const a = await fileSize(outPath);
 

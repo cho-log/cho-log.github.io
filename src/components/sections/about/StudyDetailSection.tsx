@@ -1,6 +1,7 @@
 import { SITE_LINKS } from "@/src/lib/links";
 import { SectionHeader } from "@/src/components/common/SectionHeader";
 import { CourseTabs } from "@/src/components/sections/about/CourseTabs";
+import { LmsMaterialPreview } from "@/src/components/sections/about/LmsMaterialPreview";
 
 type CycleNode = {
   emoji: string;
@@ -23,10 +24,6 @@ const LEARNING_ITEMS = [
   {
     label: "미션",
     desc: "학습한 내용을 직접 구현하며 익히는 미니 프로젝트 과제입니다.",
-  },
-  {
-    label: "학습 테스트",
-    desc: "기능을 직접 실행하고 변형해보며 이해도를 높이는 학습 방식입니다.",
   },
   {
     label: "코드 리뷰 사이클",
@@ -321,6 +318,8 @@ export function StudyDetailSection() {
               </ul>
             </div>
           </div>
+
+          <LmsMaterialPreview />
         </div>
       </section>
 
