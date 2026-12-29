@@ -4,7 +4,8 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 type CourseTab = {
   id: string;
-  label: string;
+  label: ReactNode;
+  description?: ReactNode;
   content: ReactNode;
 };
 
@@ -28,12 +29,14 @@ export function CourseTabs({
   tabListLabel = "초록스터디 과정 분야",
   idPrefix = "course",
   className = "mt-8",
+  listClassName = "flex flex-wrap",
   variant = "pill",
 }: {
   tabs: CourseTab[];
   tabListLabel?: string;
   idPrefix?: string;
   className?: string;
+  listClassName?: string;
   variant?: keyof typeof TAB_STYLES;
 }) {
   const [activeTab, setActiveTab] = useState(tabs[0].id);
@@ -65,12 +68,26 @@ export function CourseTabs({
     tabRefs.current[nextIndex]?.focus();
   }
 
+  // 설명만 같은 셀에 겹쳐 탭을 바꿔도 본문이 같은 높이에서 시작하도록 한다.
+  const descriptions = tabs.some((tab) => tab.description) && (
+    <div className="mb-lg grid">
+      {tabs.map((tab) => (
+        <div
+          key={tab.id}
+          className={`col-start-1 row-start-1 ${activeTab === tab.id ? "" : "invisible"}`}
+        >
+          {tab.description}
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <div className={className}>
       <div
         role="tablist"
         aria-label={tabListLabel}
-        className={`flex flex-wrap ${styles.list}`}
+        className={`${listClassName} ${styles.list}`}
       >
         {tabs.map((tab, index) => (
           <button
@@ -104,7 +121,8 @@ export function CourseTabs({
           tabIndex={0}
           className="mt-lg"
         >
-          {tab.content}
+          {activeTab === tab.id && descriptions}
+          <div>{tab.content}</div>
         </div>
       ))}
     </div>
